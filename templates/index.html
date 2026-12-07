@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMRCV!!! Hand Command Zone</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-stars" aria-hidden="true"></div>
+  <div class="app">
+    <header class="hero window">
+      <div class="window-titlebar">
+        <span class="titlebar-left">
+          <span class="titlebar-icon">💿</span>
+          AMRCV.EXE - Cyber Hand Control
+        </span>
+        <span class="titlebar-buttons" aria-hidden="true">
+          <span>_</span><span>□</span><span>X</span>
+        </span>
+      </div>
+      <div class="hero-body">
+        <div>
+          <p class="welcome">WELCOME TO THE</p>
+          <h1>AMRCV <span class="sparkle">HAND COMMAND</span> ZONE</h1>
+          <p class="tagline">~*~ webcam vibes + robot commands + future AI energy ~*~</p>
+        </div>
+        <div class="status-pill" id="systemStatus" data-state="idle">
+          <span class="status-dot"></span>
+          <span id="systemStatusText">Camera idle</span>
+        </div>
+      </div>
+      <div class="marquee-wrap">
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+          ★★★ CAMERA READY? HIT START!!! ★★★ YOLO MODEL COMING SOON ★★★ MAKE HAND SIGNS GET COMMANDS ★★★ AMRCV ONLINE ★★★
+        </marquee>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel window camera-panel">
+        <div class="window-titlebar">
+          <span class="titlebar-left"><span class="titlebar-icon">📹</span> CAM-VIEWER</span>
+          <span class="panel-meta" id="cameraMeta">Permission not requested</span>
+        </div>
+        <div class="panel-inner">
+          <div class="video-shell">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+            <div class="video-placeholder" id="videoPlaceholder">
+              <div class="placeholder-icon">📸</div>
+              <p class="placeholder-title">NO CAMERA SIGNAL</p>
+              <p class="placeholder-sub">Click "START CAMERA" and let the browser ask for permission!</p>
+            </div>
+            <div class="corner-sticker top-left">LIVE?!</div>
+            <div class="corner-sticker bottom-right">CAM</div>
+          </div>
+
+          <div class="controls">
+            <button id="startBtn" class="btn btn-primary">★ START CAMERA ★</button>
+            <button id="stopBtn" class="btn btn-secondary" disabled>STOP CAMERA</button>
+            <button id="simulateBtn" class="btn btn-ghost">SIMULATE COMMAND</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel window command-panel">
+        <div class="window-titlebar">
+          <span class="titlebar-left"><span class="titlebar-icon">🤖</span> COMMAND-CENTER</span>
+          <span class="panel-meta" id="modelMeta">Model: not integrated</span>
+        </div>
+        <div class="panel-inner">
+          <div class="command-display" id="commandDisplay" data-command="NO_COMMAND">
+            <p class="command-label">*** CURRENT COMMAND ***</p>
+            <div class="command-value" id="commandValue">NO_COMMAND</div>
+            <p class="command-hint" id="commandHint">Waiting for camera and model input.</p>
+          </div>
+
+          <div class="details-grid">
+            <div class="detail-card">
+              <p class="detail-label">Gesture</p>
+              <p class="detail-value" id="gestureValue">None</p>
+            </div>
+            <div class="detail-card">
+              <p class="detail-label">Confidence</p>
+              <p class="detail-value" id="confidenceValue">0%</p>
+            </div>
+            <div class="detail-card">
+              <p class="detail-label">Inference</p>
+              <p class="detail-value" id="inferenceValue">Idle</p>
+            </div>
+            <div class="detail-card">
+              <p class="detail-label">Last update</p>
+              <p class="detail-value" id="lastUpdateValue">--</p>
+            </div>
+          </div>
+
+          <div class="command-map">
+            <h3>✦ COMMAND MAP ✦</h3>
+            <div class="map-grid">
+              <div class="map-item"><span>stop</span><strong>STOP</strong></div>
+              <div class="map-item"><span>move</span><strong>FORWARD</strong></div>
+              <div class="map-item"><span>left</span><strong>LEFT</strong></div>
+              <div class="map-item"><span>right</span><strong>RIGHT</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel window log-panel">
+      <div class="window-titlebar">
+        <span class="titlebar-left"><span class="titlebar-icon">📜</span> COMMAND-LOG.TXT</span>
+        <button id="clearLogBtn" class="btn btn-ghost btn-small">CLEAR LOG</button>
+      </div>
+      <div class="panel-inner log-inner">
+        <div class="log-table-wrap">
+          <table class="log-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Command</th>
+                <th>Gesture</th>
+                <th>Confidence</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody id="logBody">
+              <tr class="empty-row" id="emptyLogRow">
+                <td colspan="5">No commands yet... the zone is quiet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© AMRCV PROTOTYPE</span>
+      <span>BEST VIEWED WITH A WEBCAM</span>
+      <span>MODEL: COMING SOON</span>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

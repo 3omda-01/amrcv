@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Training/runtime outputs
+runs/
+*.log
+
+# Large model files (keep small custom model if desired)
+YOLOv10x_gestures.pt
+yolo11n.pt
+
+# Dataset images/labels (can be large/private)
+/dataset/images/
+/dataset/labels/
