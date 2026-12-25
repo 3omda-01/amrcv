@@ -391,7 +391,7 @@ export default function App() {
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
           <div className="flex items-center gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-ink text-white/90"><Icon name="logo" size={18} /></span>
-            <span className="text-[18px] font-semibold">Rover<span className="text-muted">Lab</span></span>
+            <span className="text-[18px] font-semibold">AMR<span className="text-muted">CV</span></span>
             <span className="ml-2 hidden border-l border-line pl-5 text-sm font-medium text-subtle sm:inline">Control Station</span>
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2">
