@@ -15,7 +15,7 @@ AMRCV is a web-based control station for a small differential-drive mobile robot
   | 1 | Forward-right |
   | 2 | Forward-left |
   | 5 | Forward |
-  | 3, 4, 6 | Stop |
+  | no gestures of above | Stop |
 
   When no gesture is detected above the confidence threshold, the rover stops.
 - **3D rover simulation** with manual controls (buttons or keyboard: `↓`, `Q`, `↑`, `E`, `←`, `→`, `Space`), an auto/AI mode, live detection overlays, and a command activity log.
